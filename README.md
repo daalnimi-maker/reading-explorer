@@ -23,7 +23,7 @@
 | `apple-touch-icon.png` | 아이폰 홈 화면 아이콘 |
 | `privacy.html` | 개인정보 처리방침 초안 |
 | `.nojekyll` | GitHub Pages가 모든 파일을 정적 파일 그대로 서빙하도록 하는 빈 파일 |
-| `carol.mp3` · `nursery.mp3` · `jazz.mp3` | 독서 배경음악 3곡 (클래식 · 동요 · 재즈) |
+| `carol.mp3` · `nursery.mp3` · `jazz.mp3` | 독서 배경음악 3곡 (클래식 · 오르골 · 재즈) |
 | `README.md` | 지금 읽고 있는 이 안내서 |
 
 > 압축 파일 `downloads/reading-explorer-pwa.zip` 도 똑같은 내용이고, **파일이 압축 루트에 바로** 들어 있어

@@ -176,7 +176,7 @@ html, body {
   color: var(--ink);
 }
 
-/* Music genre picker (클래식 · 동요 · 재즈) */
+/* Music genre picker (클래식 · 오르골 · 재즈) */
 .music-picker {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -899,7 +899,7 @@ html, body {
           <path d="M26.2 14.4l1.15 2.5 2.5 1.15-2.5 1.15-1.15 2.5-1.15-2.5-2.5-1.15 2.5-1.15z" fill="currentColor" stroke="none"/>
           <path d="M7.6 9.4l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z" fill="currentColor" stroke="none"/>
         </svg>
-        <span>동요</span>
+        <span>오르골</span>
       </button>
       <button type="button" class="music-pick" id="musicPickJazz" data-track="jazz" aria-pressed="false">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2046,10 +2046,10 @@ html, body {
     }
   }
 
-  // 독서 배경음악 — 클래식 / 동요 / 재즈 (단일 <audio>, 마지막 선택은 sessionStorage에만 저장)
+  // 독서 배경음악 — 클래식 / 오르골 / 재즈 (단일 <audio>, 마지막 선택은 sessionStorage에만 저장)
   const MUSIC_TRACKS = {
     classic: { src: "carol.mp3", name: "클래식" },
-    nursery: { src: "nursery.mp3", name: "동요" },
+    nursery: { src: "nursery.mp3", name: "오르골" },
     jazz: { src: "jazz.mp3", name: "재즈" }
   };
   const MUSIC_ORDER = ["classic", "nursery", "jazz"];
