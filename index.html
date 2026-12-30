@@ -768,21 +768,6 @@ html, body {
   cursor: pointer;
 }
 
-.prompt-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 46px;
-  padding: 0 16px;
-  border-radius: 12px;
-  background: var(--sage);
-  color: #FFFFFF;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
-}
-
 .hint {
   font-size: 17px;
   color: var(--ink-muted);
@@ -1097,23 +1082,6 @@ html, body {
       <p class="hint" id="saveStatus"></p>
     </section>
 
-    <!-- 5. 부모님 테스트 메모 -->
-    <section class="card">
-      <h2 class="section-title">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
-        어플 기획 메모 (써보며 떠오른 점)
-      </h2>
-      <p class="hint" style="margin-bottom:10px;">아이와 함께 눌러보면서 "음성 입력이 있었으면", "그림 그리기 퀴즈 추가" 같은 아이디어를 바로 적어 두고 깨비에게 전달할 수 있어요.</p>
-      <div class="custom-book-row" style="margin-bottom:10px;">
-        <input type="text" class="input" id="ideaInput" placeholder="예: 초4 수성이는 타자보다 말하기 버튼이 필요할 듯!">
-        <button type="button" class="btn secondary" id="saveIdeaBtn">메모 저장</button>
-      </div>
-      <div id="ideaSavedText" class="hint" style="margin-bottom:12px;"></div>
-      <a class="prompt-link" href="prompt:독서 탐험대 미니앱 써봤어! 내가 적어둔 기획 메모 보고 다음 단계 같이 이야기하자.">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
-        깨비에게 이 테스트 결과로 대화 이어가기
-      </a>
-    </section>
   </main>
 
   <main id="viewShelf" class="hidden">
@@ -3686,19 +3654,6 @@ html, body {
     el("viewShelf").classList.remove("hidden");
     el("viewPlay").classList.add("hidden");
     renderShelf();
-  });
-
-  const savedIdea = localStorage.getItem("reading_idea_note");
-  if (savedIdea) {
-    el("ideaInput").value = savedIdea;
-    el("ideaSavedText").textContent = "저장된 메모: " + savedIdea;
-  }
-
-  el("saveIdeaBtn").addEventListener("click", () => {
-    const val = el("ideaInput").value.trim();
-    if (!val) return;
-    localStorage.setItem("reading_idea_note", val);
-    el("ideaSavedText").textContent = "저장 완료! 아래 버튼으로 깨비에게 바로 전달할 수 있어요.";
   });
 
   el("drawingViewerClose").addEventListener("click", closeDrawingViewer);
