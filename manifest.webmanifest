@@ -1,0 +1,28 @@
+{
+  "name": "독서 탐험대 · AI 독후활동",
+  "short_name": "독서 탐험대",
+  "description": "책을 읽고 독후활동을 하며 독후카드를 차곡차곡 모으는 어린이 독서 앱. 기록은 이 기기의 브라우저에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F1E5",
+  "theme_color": "#D96B27",
+  "categories": ["education", "books", "kids"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

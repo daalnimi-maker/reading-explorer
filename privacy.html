@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#D96B27">
+<title>개인정보 처리방침 (초안) · 독서 탐험대</title>
+<style>
+  :root {
+    --bg: #F7F1E5;
+    --surface: #FFFDF8;
+    --ink: #2B2118;
+    --ink-muted: #6E5D4F;
+    --accent: #D96B27;
+    --sage: #2F7A5E;
+    --border: #DFD3BE;
+    --shadow: 0 4px 14px rgba(43, 33, 24, 0.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Jua, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 18px 48px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 24px 22px;
+  }
+  h1 { font-size: 28px; margin: 0 0 6px; font-weight: 400; }
+  .sub { margin: 0 0 22px; color: var(--ink-muted); font-size: 15px; }
+  h2 { font-size: 20px; margin: 26px 0 8px; font-weight: 400; color: var(--accent); }
+  p, li { margin: 0 0 8px; }
+  ul { margin: 0 0 8px; padding-left: 22px; }
+  li::marker { color: var(--sage); }
+  .draft {
+    display: inline-block;
+    background: #FFF1CC;
+    border: 1px solid #C97A2B;
+    color: #7A4A12;
+    border-radius: 999px;
+    padding: 1px 12px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .note {
+    background: #EFE6D5;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+  a { color: var(--sage); }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 26px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+  }
+  footer { margin-top: 18px; font-size: 13px; color: var(--ink-muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <span class="draft">초안 · 정식 출시 전 최종 확인 필요</span>
+    <h1>개인정보 처리방침</h1>
+    <p class="sub">독서 탐험대 · AI 독후활동 (이하 “앱”)</p>
+
+    <p>이 앱은 아이들이 책을 읽고 독후활동을 하며 독후카드를 모으는 학습용 웹앱(PWA)입니다.
+       아래와 같이 개인정보를 다룹니다.</p>
+
+    <h2>1. 수집하는 정보</h2>
+    <p><strong>이 앱은 이용자의 개인정보를 서버로 수집·전송하지 않습니다.</strong>
+       회원가입, 로그인, 이름·전화번호·위치·연락처 수집이 모두 없습니다.</p>
+
+    <h2>2. 기기에만 저장되는 정보</h2>
+    <p>앱에서 입력하거나 만든 내용은 <strong>이용자의 기기 브라우저 저장소(localStorage)</strong>에만 저장됩니다.</p>
+    <ul>
+      <li>아이 이름(앱 안에서 부르는 별칭) 및 글 수준 설정</li>
+      <li>읽은 책 제목·저자, 독후 질문 답변, 독후카드, 내 책장 목록</li>
+      <li>글쓰기 초안, 읽고 싶은 책 메모</li>
+      <li>캐릭터 꾸미기 선택, 마지막으로 고른 음악 등 앱 설정</li>
+    </ul>
+    <p>이 내용은 기기 밖으로 나가지 않으며, 운영자도 볼 수 없습니다.
+       브라우저의 사이트 데이터 삭제 기능을 쓰면 함께 지워집니다.</p>
+
+    <h2>3. 음성 읽어주기 기능</h2>
+    <p>“소리로 듣기” 기능은 기기 브라우저에 기본 내장된 읽어주기(음성 합성) 기능을 사용합니다.
+       별도의 음성 파일을 서버에 보내거나 저장하지 않습니다.</p>
+
+    <h2>4. 외부 서비스</h2>
+    <ul>
+      <li><strong>광고 없음</strong>, <strong>행태 추적·분석 도구 없음</strong>: 앱에는 광고나 방문자 분석(트래커) 코드가 들어 있지 않습니다.</li>
+      <li><strong>웹폰트</strong>: 글꼴 표시를 위해 Google Fonts에 글꼴 파일을 요청합니다.
+        이때 접속 기기의 IP 주소·브라우저 정보가 Google 서버로 전달될 수 있습니다. (글꼴이 없어도 앱은 정상 동작합니다.)</li>
+      <li><strong>호스팅</strong>: 앱을 게시한 호스팅 서비스(예: GitHub Pages, Netlify)가 접속 기록을 남길 수 있습니다.</li>
+    </ul>
+
+    <h2>5. 아이의 개인정보와 보호자 안내</h2>
+    <p>이 앱은 만 14세 미만 아이가 보호자와 함께 사용하는 것을 전제로 합니다.
+       아이의 실명·연락처·주소 같은 정보를 입력하지 않도록 해 주세요.
+       앱 안의 이름 칸에는 별칭만 적는 것을 권장합니다.</p>
+
+    <h2>6. 보관·파기</h2>
+    <p>운영자는 이용자 정보를 보관하지 않으므로 파기할 서버 데이터가 없습니다.
+       기기에 저장된 기록은 이용자가 브라우저 사이트 데이터를 삭제하거나 앱을 지우면 즉시 사라집니다.</p>
+
+    <h2>7. 향후 변경</h2>
+    <p>나중에 가족 계정 연동 등 서버 저장 기능이 추가되면, 수집 항목·목적·보관 기간을 이 문서에 미리 밝히고
+       보호자 동의 절차를 마련한 뒤에만 적용하겠습니다.</p>
+
+    <h2>8. 문의</h2>
+    <p>문의·의견: <em>(보호자 연락처 또는 운영자 이메일을 여기에 적어 주세요)</em></p>
+
+    <p class="note">이 문서는 초안입니다. 실제 배포·공유 전에 운영자 정보와 시행일을 확인해 주세요.<br>시행일: 2026년 &nbsp;&nbsp;&nbsp;월 &nbsp;&nbsp;&nbsp;일</p>
+
+    <a class="back" href="./index.html">← 독서 탐험대로 돌아가기</a>
+  </div>
+  <footer>독서 탐험대 · AI 독후활동</footer>
+</div>
+</body>
+</html>
