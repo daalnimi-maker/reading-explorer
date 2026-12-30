@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>독서 탐험대 · AI 독후활동</title>
+<title>독서탐험대</title>
 <!-- ===== PWA: 홈 화면 추가 · 오프라인 실행 ===== -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#D96B27">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="독서 탐험대">
+<meta name="apple-mobile-web-app-title" content="독서탐험대">
+<meta name="application-name" content="독서탐험대">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -172,8 +173,11 @@ html, body {
   justify-content: center;
   gap: 6px;
   min-width: 0;
+  white-space: nowrap;
   transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
 }
+
+.nav-tab-label { white-space: nowrap; }
 
 .nav-tab:active { transform: scale(0.97); }
 .nav-tab.active {
@@ -310,7 +314,7 @@ html, body {
 
 /* 상단 탭 글자 크기 — 좁은 폰에서도 옆으로 넘치지 않게 단계별 조정 */
 @media (max-width: 380px) {
-  .nav-tab { font-size: 16px; }
+  .nav-tab { font-size: 16px; gap: 4px; }
 }
 @media (max-width: 359px) {
   .nav-tab { font-size: 15.5px; gap: 4px; }
@@ -878,7 +882,8 @@ html, body {
         <span>독후<br>활동</span>
       </button>
       <button type="button" class="nav-tab" id="tabShelf" style="width:100%; min-height:62px; padding:8px 6px; justify-content:center; line-height:1.2; text-align:center;">
-        <span>내<br>책장</span> <span class="badge" id="shelfCount">0</span>
+        <span class="nav-tab-label">내 책장</span>
+        <span class="badge" id="shelfCount">0</span>
       </button>
       <button type="button" class="nav-tab" id="carolToggleBtn" aria-pressed="false" style="width:100%; min-height:62px; padding:8px 6px; justify-content:center; line-height:1.2; text-align:center;">
         <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
@@ -1741,6 +1746,8 @@ html, body {
 
   function renderBooks() {
     const grid = el("bookGrid");
+    // 공개 PWA에는 책 목록 칸(#bookGrid)이 없어요 — 없으면 조용히 넘어갑니다(이어서 쓰기 복원 시 오류 방지)
+    if (!grid) return;
     grid.innerHTML = "";
     BOOKS.forEach((b) => {
       const btn = document.createElement("button");
@@ -3263,9 +3270,9 @@ html, body {
 
   // ---------------- 적던 기록 자동저장 (reading_draft_v1) ----------------
   // localStorage.setItem 이 호스트 화면을 다시 그리게 하므로, 내용이 바뀐 순간에만 쓴다.
-  // 단계 이동·나가기(pagehide/visibilitychange) 때 바로 쓰고, 타이핑·별점·날씨·기분은 2초 뒤에 한 번만 쓴다.
+  // 단계 이동·나가기(pagehide/visibilitychange)·입력칸을 벗어날(blur) 때 바로 쓰고, 타이핑·별점·날씨·기분은 0.4초 뒤에 한 번만 쓴다.
   const DRAFT_KEY = "reading_draft_v1";
-  const DRAFT_DEBOUNCE_MS = 2000;
+  const DRAFT_DEBOUNCE_MS = 400;
   let lastSavedDraftBody = null;
   let storedDraft = null;
   let draftTimerId = null;
@@ -3558,8 +3565,12 @@ html, body {
   el("resumeDraftBtn").addEventListener("click", () => {
     if (!storedDraft || !draftHasContent(storedDraft)) { updateResumeBanner(); return; }
     const d = storedDraft;
-    storedDraft = null;
-    applyDraftToState(d);
+    try {
+      applyDraftToState(d);
+      storedDraft = null;
+    } catch (err) {
+      // 화면 복원이 실패하면 배너를 남겨 두어 다시 시도할 수 있게 한다
+    }
     updateResumeBanner();
   });
 
@@ -3644,6 +3655,14 @@ html, body {
   });
 
   el("sendReplyBtn").addEventListener("click", () => submitAnswer(el("replyInput").value));
+  // 2/7 책 제목 화면: 타이핑 중에도 초안이 저장되도록
+  el("customBookInput").addEventListener("input", () => {
+    if (state.screen === "book") scheduleDraftSave();
+  });
+  el("customBookInput").addEventListener("blur", () => {
+    if (state.screen === "book") saveDraftNow();
+  });
+  el("replyInput").addEventListener("blur", () => { saveDraftNow(); });
   el("replyInput").addEventListener("input", () => {
     scheduleDraftSave();
     if (state.step !== 2) return;
@@ -3665,6 +3684,9 @@ html, body {
     Array.prototype.forEach.call(fiveWordInputs, (inp) => {
       inp.addEventListener("input", () => {
         if (state.screen === "chat" && state.step === 1) scheduleDraftSave();
+      });
+      inp.addEventListener("blur", () => {
+        if (state.screen === "chat" && state.step === 1) saveDraftNow();
       });
     });
   }
