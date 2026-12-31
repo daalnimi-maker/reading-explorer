@@ -480,15 +480,6 @@ html, body {
   border-color: var(--accent);
 }
 
-/* 이름 입력칸 안내 문구: 좁은 폰 화면에서도 끝까지 보이도록 자간·크기 조정 (입력값은 기존 그대로) */
-#readerNameInput::placeholder {
-  font-family: Jua, sans-serif;
-  font-size: 16px;
-  letter-spacing: 0;
-  color: var(--ink-muted);
-  opacity: 1;
-}
-
 .btn {
   min-height: 56px;
   padding: 0 24px;
@@ -1330,7 +1321,7 @@ html, body {
         </div>
       </div>
       <div class="custom-book-row" style="margin-bottom:12px;">
-        <input type="text" class="input" id="readerNameInput" maxlength="5" placeholder="이름을 적어 줘 (최대 5자)">
+        <input type="text" class="input" id="readerNameInput" maxlength="5" placeholder="여기에 이름을 적어 줘!">
       </div>
       <div id="notebookSlotSetup" style="margin-bottom:14px;"></div>
       <div style="display:flex; justify-content:flex-end;">
