@@ -1135,7 +1135,7 @@ html, body {
       <div class="action-row">
         <button type="button" class="btn sage" id="saveShelfBtn">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>
-          내 책장에 저장하기
+          <span id="saveShelfLabel">내 책장에 저장하기</span>
         </button>
         <button type="button" class="btn secondary" id="anotherBookBtn">다른 책도 해보기</button>
       </div>
@@ -3000,7 +3000,7 @@ html, body {
     });
     el("saveStatus").textContent = "";
     el("saveShelfBtn").disabled = false;
-    el("saveShelfBtn").textContent = "내 책장에 저장하기";
+    el("saveShelfLabel").textContent = "내 책장에 저장하기";
     state.savedCurrent = false;
     el("reportCard").classList.remove("hidden");
   }
@@ -3075,9 +3075,10 @@ html, body {
     if (state.savedCurrent || shelfSaving) return;
     shelfSaving = true;
     const btn = el("saveShelfBtn");
+    const btnLabel = el("saveShelfLabel");
     const statusEl = el("saveStatus");
     btn.disabled = true;
-    btn.textContent = "손글씨 담는 중...";
+    btnLabel.textContent = "손글씨 담는 중...";
     statusEl.textContent = "";
     try {
       const drawings = await buildShelfDrawings();
@@ -3131,7 +3132,7 @@ html, body {
       }
       state.savedCurrent = true;
       removeDraftIfExists();
-      btn.textContent = "저장 완료!";
+      btnLabel.textContent = "저장 완료!";
       if (record.drawings && record.drawings.length) {
         statusEl.textContent = "내 책장 탭에 손글씨와 함께 저장되었어요. 언제든 다시 볼 수 있습니다.";
       } else {
@@ -3139,13 +3140,13 @@ html, body {
       }
       updateShelfCount();
     } catch (err) {
-      btn.textContent = "다시 저장해 주세요";
+      btnLabel.textContent = "다시 저장해 주세요";
       statusEl.textContent = "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.";
     } finally {
       shelfSaving = false;
       if (!state.savedCurrent) {
         btn.disabled = false;
-        if (btn.textContent === "손글씨 담는 중...") btn.textContent = "내 책장에 저장하기";
+        if (btnLabel.textContent === "손글씨 담는 중...") btnLabel.textContent = "내 책장에 저장하기";
       }
     }
   }
