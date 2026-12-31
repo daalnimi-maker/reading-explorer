@@ -1557,7 +1557,7 @@ html, body {
   ];
 
   let state = {
-    readerName: sanitizeName(localStorage.getItem("reading_reader_name") || "수성"),
+    readerName: sanitizeName(localStorage.getItem("reading_reader_name") || ""),
     level: localStorage.getItem("reading_level") || "high",
     selectedBook: BOOKS[0],
     customTitle: "",
@@ -2754,9 +2754,13 @@ html, body {
     if (textEl) textEl.textContent = "잘가! 또 만나";
     if (!mascotsEl) return;
     const overlay = getEquippedItemSvg();
-    mascotsEl.innerHTML = MASCOTS.map((m, idx) =>
-      `<div class="farewell-buddy" style="width:68px; height:68px; flex-shrink:0; animation-delay:${(idx * 0.28).toFixed(2)}s;">${m.svg.replace("</svg>", `${overlay}</svg>`)}</div>`
-    ).join("");
+    const picked = Math.floor(Math.random() * MASCOTS.length);
+    const m = MASCOTS[picked] || MASCOTS[0];
+    mascotsEl.innerHTML =
+      `<div style="display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 auto;">` +
+        `<div class="farewell-buddy" style="width:132px; height:132px; flex-shrink:0;">${m.svg.replace("</svg>", `${overlay}</svg>`)}</div>` +
+        `<div class="farewell-name" style="font-family:Jua, sans-serif; font-size:15px; color:var(--sage);">${m.name}</div>` +
+      `</div>`;
   }
 
   function renderWeatherMood() {
