@@ -49,6 +49,8 @@
   --star-active-bg: #FFF1CC;
   --star-active-ring: rgba(201, 122, 43, 0.25);
   --star-shelf: #9A5218;
+  --rose: #C2557A;
+  --rose-soft: #FBEAF0;
   --shadow: 0 4px 14px rgba(43, 33, 24, 0.07);
   --radius: 18px;
 }
@@ -74,6 +76,8 @@
     --star-active-bg: #3A2C18;
     --star-active-ring: rgba(255, 209, 102, 0.28);
     --star-shelf: #FFD166;
+    --rose: #F29AB4;
+    --rose-soft: #3A2630;
     --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
 }
@@ -105,8 +109,56 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  row-gap: 18px;
+  row-gap: 14px;
   flex-wrap: wrap;
+}
+
+/* 상단 왼쪽 초대 버튼 줄 */
+.topbar-util {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.invite-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+  font-family: Jua, sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(43, 33, 24, 0.08);
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.invite-btn .glyph {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.invite-btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+  box-shadow: 0 3px 10px rgba(43, 33, 24, 0.12);
+}
+
+.invite-btn:active { transform: scale(0.96); }
+
+.invite-btn:focus-visible,
+.invite-option:focus-visible,
+.invite-copy-btn:focus-visible,
+.invite-close-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .brand {
@@ -426,6 +478,15 @@ html, body {
 .input:focus {
   outline: none;
   border-color: var(--accent);
+}
+
+/* 이름 입력칸 안내 문구: 좁은 폰 화면에서도 끝까지 보이도록 자간·크기 조정 (입력값은 기존 그대로) */
+#readerNameInput::placeholder {
+  font-family: Jua, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  opacity: 1;
 }
 
 .btn {
@@ -846,6 +907,265 @@ html, body {
   .music-pick { font-size: 13px; gap: 3px; padding: 4px 3px; }
   .music-pick svg { width: 22px; height: 22px; }
 }
+
+/* ── 초대 바텀시트 ───────────────────────────────────────────── */
+.invite-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(24, 17, 12, 0.5);
+  animation: inviteBackdropIn 0.2s ease both;
+}
+
+.invite-sheet-panel {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  border-bottom: none;
+  border-radius: 26px 26px 0 0;
+  padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 30px rgba(43, 33, 24, 0.2);
+  animation: inviteSheetUp 0.26s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@media (min-width: 560px) {
+  .invite-sheet { align-items: center; padding: 20px; }
+  .invite-sheet-panel {
+    border-bottom: 1.5px solid var(--border);
+    border-radius: 26px;
+    padding-bottom: 18px;
+  }
+}
+
+.invite-sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  margin: 4px auto 12px;
+}
+
+@media (min-width: 560px) {
+  .invite-sheet-handle { display: none; }
+}
+
+.invite-sheet-title {
+  margin: 0;
+  text-align: center;
+  font-family: Jua, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.invite-sheet-sub {
+  margin: 4px 0 14px;
+  text-align: center;
+  font-family: Jua, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.invite-sheet-sub strong {
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.invite-sheet-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.invite-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: Jua, sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.invite-option:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.invite-option:active { transform: scale(0.98); }
+
+.invite-option-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--accent);
+}
+
+.invite-option-icon .glyph { width: 21px; height: 21px; }
+.invite-option-share .invite-option-icon { color: var(--sage); background: var(--sage-soft); border-color: transparent; }
+.invite-option-insta .invite-option-icon { color: var(--rose); background: var(--rose-soft); border-color: transparent; }
+
+.invite-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.invite-option-title {
+  font-size: 16.5px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.invite-option-desc {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.invite-sheet-url {
+  margin-top: 12px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  font-family: Jua, sans-serif;
+  min-width: 0;
+}
+
+.invite-sheet-url-label {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.invite-sheet-url-value {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.invite-sheet-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.invite-copy-btn,
+.invite-close-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  font-family: Jua, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.invite-copy-btn {
+  flex: 1;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 3px 10px rgba(217, 107, 39, 0.28);
+}
+
+.invite-copy-btn:hover { filter: brightness(1.04); }
+.invite-copy-btn:active,
+.invite-close-btn:active { transform: scale(0.97); }
+.invite-copy-btn .glyph,
+.invite-close-btn .glyph { width: 17px; height: 17px; }
+
+.invite-close-btn {
+  flex: 0 0 auto;
+  padding: 0 18px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.invite-close-btn:hover { background: var(--surface-alt); color: var(--ink); }
+
+/* 복사 완료 토스트 */
+.invite-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  z-index: 1200;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: Jua, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  word-break: keep-all;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.invite-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes inviteSheetUp {
+  from { transform: translateY(28px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes inviteBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-sheet, .invite-sheet-panel, .invite-toast { animation: none; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -870,9 +1190,43 @@ html, body {
     <line x1="10" y1="11" x2="10" y2="17"/>
     <line x1="14" y1="11" x2="14" y2="17"/>
   </symbol>
+  <symbol id="glyph-user-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+    <circle cx="8.5" cy="7" r="4"/>
+    <line x1="20" y1="8" x2="20" y2="14"/>
+    <line x1="23" y1="11" x2="17" y2="11"/>
+  </symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="5" r="3"/>
+    <circle cx="6" cy="12" r="3"/>
+    <circle cx="18" cy="19" r="3"/>
+    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+  </symbol>
+  <symbol id="glyph-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </symbol>
+  <symbol id="glyph-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+    <circle cx="12" cy="13" r="4"/>
+  </symbol>
+  <symbol id="glyph-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18"/>
+    <line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
 </svg>
 <div class="app">
   <header class="topbar">
+    <div class="topbar-util">
+      <button type="button" class="invite-btn" id="inviteBtn" aria-haspopup="dialog" aria-controls="inviteSheet" aria-expanded="false">
+        <svg class="glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#glyph-user-plus"></use></svg>
+        <span>초대</span>
+      </button>
+    </div>
     <div class="brand">
       <svg class="brand-pic" viewBox="0 0 80 80" width="108" height="108" aria-hidden="true" style="width:108px; height:108px; flex-shrink:0;">
         <!-- 반짝이는 작은 별들 -->
@@ -975,7 +1329,7 @@ html, body {
         </div>
       </div>
       <div class="custom-book-row" style="margin-bottom:12px;">
-        <input type="text" class="input" id="readerNameInput" maxlength="5" placeholder="여기에 이름을 적어 줘! (최대 5글자)">
+        <input type="text" class="input" id="readerNameInput" maxlength="5" placeholder="이름을 적어 줘 (최대 5자)">
       </div>
       <div id="notebookSlotSetup" style="margin-bottom:14px;"></div>
       <div style="display:flex; justify-content:flex-end;">
@@ -1161,6 +1515,55 @@ html, body {
   <img id="drawingViewerImg" alt="손글씨 크게 보기">
   <button type="button" class="viewer-close" id="drawingViewerClose">닫기</button>
 </div>
+
+<!-- 초대 바텀시트: 카톡·다른 앱 공유 / 문자 / 인스타 링크 복사 / 링크만 복사 -->
+<div id="inviteSheet" class="invite-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="inviteSheetTitle">
+  <div class="invite-sheet-panel">
+    <div class="invite-sheet-handle" aria-hidden="true"></div>
+    <h2 class="invite-sheet-title" id="inviteSheetTitle">친구에게 초대하기</h2>
+    <p class="invite-sheet-sub">마음에 드는 방법으로<br><strong>독서 탐험대</strong>를 알려 주세요!</p>
+    <div class="invite-sheet-options">
+      <button type="button" class="invite-option invite-option-share" id="inviteShareBtn">
+        <span class="invite-option-icon" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-share"></use></svg></span>
+        <span class="invite-option-text">
+          <span class="invite-option-title">카톡 · 다른 앱으로 공유</span>
+          <span class="invite-option-desc">카카오톡, 메시지 등 설치된 앱으로 보내기</span>
+        </span>
+      </button>
+      <a class="invite-option invite-option-sms" id="inviteSmsLink" href="sms:?&amp;body=%EC%8B%A0%EB%82%98%EA%B2%8C%20%EB%8F%85%ED%9B%84%20%ED%83%90%ED%97%98%ED%95%98%EA%B3%A0%20%EB%8F%85%ED%9B%84%EC%B9%B4%EB%93%9C%EB%A5%BC%20%EC%B0%A8%EA%B3%A1%EC%B0%A8%EA%B3%A1%20%EB%AA%A8%EC%95%84%20%EB%B4%90%EC%9A%94!%20https%3A%2F%2Fdaalnimi-maker.github.io%2Freading-explorer%2F">
+        <span class="invite-option-icon" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-message"></use></svg></span>
+        <span class="invite-option-text">
+          <span class="invite-option-title">문자로 보내기</span>
+          <span class="invite-option-desc">문자 앱을 열어 초대 문구를 채워 드려요</span>
+        </span>
+      </a>
+      <button type="button" class="invite-option invite-option-insta" id="inviteInstaBtn">
+        <span class="invite-option-icon" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-camera"></use></svg></span>
+        <span class="invite-option-text">
+          <span class="invite-option-title">인스타 공유용 링크 복사</span>
+          <span class="invite-option-desc">DM · 프로필 · 스토리에 붙여 넣어요</span>
+        </span>
+      </button>
+    </div>
+    <div class="invite-sheet-url">
+      <span class="invite-sheet-url-label">초대 링크</span>
+      <span class="invite-sheet-url-value" id="inviteUrlText">https://daalnimi-maker.github.io/reading-explorer/</span>
+    </div>
+    <div class="invite-sheet-actions">
+      <button type="button" class="invite-copy-btn" id="inviteCopyBtn">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-copy"></use></svg>
+        <span>링크만 복사</span>
+      </button>
+      <button type="button" class="invite-close-btn" id="inviteCloseBtn">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        <span>닫기</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 복사 완료 토스트 -->
+<div id="inviteToast" class="invite-toast" role="status" aria-live="polite" aria-hidden="true">초대 링크를 복사했어요!</div>
 
 <script>
 (function () {
@@ -3747,6 +4150,146 @@ html, body {
   });
 
   updateShelfCount();
+})();
+</script>
+<script>
+/* 초대 버튼 → 초대 바텀시트 (카톡·다른 앱 공유 / 문자 / 인스타 링크 복사 / 링크만 복사) */
+(function () {
+  var INVITE_URL = "https://daalnimi-maker.github.io/reading-explorer/";
+  var INVITE_TITLE = "독서 탐험대";
+  var INVITE_TEXT = "신나게 독후 탐험하고 독후카드를 차곡차곡 모아 봐요!";
+  var SMS_BODY = INVITE_TEXT + " " + INVITE_URL;
+  var TOAST_DURATION_MS = 2200;
+  var TOAST_KAKAO = "링크를 복사했어요! 카톡 채팅방에 붙여 넣어 주세요";
+  var TOAST_INSTA = "링크를 복사했어요! 인스타 DM·프로필·스토리에 붙여 넣어 주세요";
+  var TOAST_COPY = "초대 링크를 복사했어요!";
+  var TOAST_COPY_FAIL = "링크를 복사하지 못했어요. 주소를 길게 눌러 복사해 주세요";
+
+  var inviteBtn = document.getElementById("inviteBtn");
+  var sheet = document.getElementById("inviteSheet");
+  var toast = document.getElementById("inviteToast");
+  var shareBtn = document.getElementById("inviteShareBtn");
+  var smsLink = document.getElementById("inviteSmsLink");
+  var instaBtn = document.getElementById("inviteInstaBtn");
+  var copyBtn = document.getElementById("inviteCopyBtn");
+  var closeBtn = document.getElementById("inviteCloseBtn");
+  var toastTimer = null;
+
+  if (smsLink) smsLink.setAttribute("href", "sms:?&body=" + encodeURIComponent(SMS_BODY));
+  if (inviteBtn) inviteBtn.setAttribute("aria-expanded", "false");
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    toast.setAttribute("aria-hidden", "false");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("show");
+      toast.setAttribute("aria-hidden", "true");
+      toastTimer = null;
+    }, TOAST_DURATION_MS);
+  }
+
+  function copyWithExecCommand(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return !!ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        return navigator.clipboard.writeText(text).then(
+          function () { return true; },
+          function () { return copyWithExecCommand(text); }
+        );
+      } catch (err) {
+        return Promise.resolve(copyWithExecCommand(text));
+      }
+    }
+    return Promise.resolve(copyWithExecCommand(text));
+  }
+
+  function openSheet() {
+    if (!sheet) return;
+    sheet.classList.remove("hidden");
+    if (inviteBtn) inviteBtn.setAttribute("aria-expanded", "true");
+    if (shareBtn) {
+      try { shareBtn.focus(); } catch (err) { /* 포커스 실패는 무시 */ }
+    }
+  }
+
+  function closeSheet() {
+    if (!sheet || sheet.classList.contains("hidden")) return;
+    sheet.classList.add("hidden");
+    if (inviteBtn) {
+      inviteBtn.setAttribute("aria-expanded", "false");
+      try { inviteBtn.focus(); } catch (err) { /* 포커스 실패는 무시 */ }
+    }
+  }
+
+  function copyAndToast(message) {
+    return copyText(INVITE_URL).then(function (ok) {
+      if (ok) {
+        closeSheet();
+        showToast(message);
+      } else {
+        showToast(TOAST_COPY_FAIL);
+      }
+      return ok;
+    });
+  }
+
+  function shareToApps() {
+    var shareData = { title: INVITE_TITLE, text: INVITE_TEXT, url: INVITE_URL };
+    if (typeof navigator.share === "function") {
+      var sharePromise = null;
+      try {
+        sharePromise = navigator.share(shareData);
+      } catch (err) {
+        sharePromise = null;
+      }
+      if (sharePromise && typeof sharePromise.then === "function") {
+        sharePromise.then(
+          function () { closeSheet(); },
+          function (err) {
+            if (err && err.name === "AbortError") return; /* 사용자가 공유 창을 닫음 — 조용히 무시 */
+            copyAndToast(TOAST_KAKAO);
+          }
+        );
+        return;
+      }
+    }
+    /* navigator.share 미지원(또는 즉시 실패) → 링크 복사 + 카톡 안내 토스트 */
+    copyAndToast(TOAST_KAKAO);
+  }
+
+  if (inviteBtn) inviteBtn.addEventListener("click", openSheet);
+  if (shareBtn) shareBtn.addEventListener("click", shareToApps);
+  if (smsLink) smsLink.addEventListener("click", function () { closeSheet(); });
+  if (instaBtn) instaBtn.addEventListener("click", function () { copyAndToast(TOAST_INSTA); });
+  if (copyBtn) copyBtn.addEventListener("click", function () { copyAndToast(TOAST_COPY); });
+  if (closeBtn) closeBtn.addEventListener("click", closeSheet);
+  if (sheet) sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && sheet && !sheet.classList.contains("hidden")) closeSheet();
+  });
 })();
 </script>
 <!-- PWA: 서비스 워커 등록 (https · localhost · 127.0.0.1 에서만 — file:// 로 직접 열 때 오류 방지) -->
