@@ -9,7 +9,7 @@
  */
 
 const CACHE_PREFIX = "reading-explorer-";
-const CACHE_NAME = CACHE_PREFIX + "v10";
+const CACHE_NAME = CACHE_PREFIX + "v11";
 
 // 설치 시 미리 캐시할 앱 셸 (음악 3곡은 용량이 커서 일부러 빼 둔다 → 지연 캐싱)
 const APP_SHELL = [
