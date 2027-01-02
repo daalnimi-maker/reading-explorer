@@ -5636,7 +5636,7 @@ html, body {
   function paintDrawings(ctx, imgs, top) {
     var gap = 40;
     var frameW = imgs.length === 1 ? 420 : (MAIN_CW - gap) / 2;
-    var frameH = 236;
+    var frameH = 220;
     var totalW = imgs.length === 1 ? frameW : frameW * 2 + gap;
     var x0 = MAIN_CX - totalW / 2;
     imgs.forEach(function (item, i) {
@@ -5772,7 +5772,7 @@ html, body {
     var TOP = 96;
     var BOTTOM_LIMIT = 1236;
     var avail = BOTTOM_LIMIT - TOP;
-    var drawBlockH = drawingImgs.length ? 272 : 0;
+    var drawBlockH = drawingImgs.length ? 256 : 0;
     var gap = drawingImgs.length ? 18 : 0;
     var scale = 1;
     if (L.height + drawBlockH + gap > avail) {
